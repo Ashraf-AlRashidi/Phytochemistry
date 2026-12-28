@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F5F7F5" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Phytochemistry (PPC 303) - مختبر ومراجعة الفاينال | البشمهندس أشروووف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+
+  <!-- الهيدر الأكاديمي المتخصص لمادة Phytochemistry (غير ثابت ليختفي مع السكرول على الموبايل) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-cluster">
+        <div class="chem-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="18,4 29,10.5 29,23.5 18,30 7,23.5 7,10.5" />
+            <circle cx="18" cy="17" r="5.5" />
+            <line x1="18" y1="4" x2="18" y2="1" />
+            <line x1="29" y1="23.5" x2="32.5" y2="25.5" />
+          </svg>
+        </div>
+        <div class="brand-wrap">
+          <div class="brand-name" id="headerDevName">البشمهندس أشروووف</div>
+          <div class="brand-sub" id="headerCourseSub">Phytochemistry (PPC 303) - صيدلة العلمين الدولية</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="dua-badge" id="headerDuaText">أسألكم دعوة حلوة من القلب</span>
+        <button id="themeToggleBtn" class="theme-btn" type="button" onclick="toggleTheme()">
+          الوضع الليلي
+        </button>
+      </div>
+    </div>
+
+    <!-- شريط التخصص الكيميائي السريع للمادة -->
+    <div class="course-spec-strip">
+      <button class="spec-chip" type="button" onclick="switchSection('explain'); switchExplainView('lectures');">6 وحدات منهج</button>
+      <button class="spec-chip" type="button" onclick="switchSection('explain'); switchExplainView('structures');">45 Final Structure</button>
+      <button class="spec-chip" type="button" onclick="switchSection('explain'); switchExplainView('lab');">مختبر الكواشف والمسارات</button>
+      <button class="spec-chip" type="button" onclick="switchSection('final');">184 سؤال وميدتيرم</button>
+    </div>
+
+    <!-- القائمة العلوية للكمبيوتر -->
+    <nav class="desktop-tabs" aria-label="الأقسام الرئيسية">
+      <button class="tab-btn active" data-sec="explain" type="button" onclick="switchSection('explain')">الشرح والمختبر</button>
+      <button class="tab-btn" data-sec="final" type="button" onclick="switchSection('final')">أسئلة الفاينل</button>
+      <button class="tab-btn" data-sec="practice" type="button" onclick="switchSection('practice')">تدريب وامتحان</button>
+      <button class="tab-btn" data-sec="basmaga" type="button" onclick="switchSection('basmaga')">البصمجة</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 1. قسم الشرح وأطلس الـ 45 Structure ومختبر الفايتو ==================== -->
+    <section id="sec-explain" class="section-view active">
+      <div class="sub-switch-bar sub-switch-3">
+        <button class="sub-switch-btn active" id="explainTabLectures" type="button" onclick="switchExplainView('lectures')">
+          شرح المحاضرات (6)
+        </button>
+        <button class="sub-switch-btn" id="explainTabStructures" type="button" onclick="switchExplainView('structures')">
+          أطلس 45 Structure
+        </button>
+        <button class="sub-switch-btn" id="explainTabLab" type="button" onclick="switchExplainView('lab')">
+          مختبر الفايتو
+        </button>
+      </div>
+
+      <!-- 1A. عرض شرح المحاضرات -->
+      <div id="explainLecturesPane" class="sub-pane active">
+        <div class="panel-bar">
+          <div class="progress-row">
+            <span id="studyProgressText" class="stats-line">تمت مراجعة 0 من 6 وحدات</span>
+            <button class="btn-outline btn-sm" type="button" onclick="togglePdfDrawer()">ملفات الـ PDF الأصلية</button>
+          </div>
+          <div class="progress-track">
+            <div id="studyProgressFill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+
+          <div id="pdfDrawer" class="pdf-drawer" style="display: none;">
+            <div class="pdf-drawer-title">ملفات المنهج الأصلية (افتحها مباشرة):</div>
+            <div id="pdfLinksList" class="pdf-links-list"></div>
+          </div>
+
+          <div class="controls-stack">
+            <select id="explainUnitSelect" class="select-input" onchange="renderExplainSection()" aria-label="اختيار الوحدة">
+              <option value="all">عرض كل الوحدات بالترتيب (6 وحدات)</option>
+              <option value="vo_all">الزيوت الطيارة كاملة (V.O. 1 - V.O. 3)</option>
+              <option value="alk_all">القلويدات كاملة (Alk. 1 - Alk. 2)</option>
+            </select>
+            <input
+              type="search"
+              id="explainSearchInput"
+              class="text-input"
+              placeholder="ابحث داخل الشرح (مثلاً: Camphor, Ephedrine, Rowachol, Meconic)..."
+              oninput="renderExplainSection()"
+            />
+          </div>
+        </div>
+        <div id="explainContainer"></div>
+      </div>
+
+      <!-- 1B. عرض أطلس الـ 45 Structure المطلوبين للفاينال -->
+      <div id="explainStructuresPane" class="sub-pane">
+        <div class="panel-bar">
+          <div class="panel-title-row">
+            <h2 class="panel-heading">أطلس الـ 45 Structure المطلوبين للفاينال</h2>
+            <span id="structCountBadge" class="count-pill">45 مركب</span>
+          </div>
+          <p class="panel-desc">اضغط على أي رسمة كيميائية لتكبيرها بوضوح كامل. فعّل «وضع التسميع» لإخفاء الأسماء واختبار نفسك من الرسمة فقط.</p>
+          <div class="controls-stack">
+            <select id="structGroupSelect" class="select-input" onchange="renderStructuresAtlas()" aria-label="تصفية مجموعة الـ Structures">
+              <option value="all">كل المجموعات (45 Structure)</option>
+              <option value="carbs">1. Carbohydrates - د. هند (11)</option>
+              <option value="alkaloids">2. Alkaloids - د. هند (12)</option>
+              <option value="glycosides">3. Glycosides - د. هالة (8)</option>
+              <option value="vo">4. Volatile Oils - د. هالة (14)</option>
+            </select>
+            <input
+              type="search"
+              id="structSearchInput"
+              class="text-input"
+              placeholder="ابحث باسم المركب أو الاستخدام أو الاختبار أو المسار..."
+              oninput="renderStructuresAtlas()"
+            />
+          </div>
+          <div class="btn-row">
+            <button id="structQuizModeBtn" class="btn-primary" type="button" onclick="toggleStructureQuizMode()">
+              تفعيل وضع تسميع الـ Structures (إخفاء الأسماء)
+            </button>
+            <button class="btn-outline" type="button" onclick="revealAllStructures()">
+              إظهار كل البطاقات
+            </button>
+          </div>
+        </div>
+        <div id="structuresGrid" class="structures-grid"></div>
+      </div>
+
+      <!-- 1C. مختبر الفايتو المتخصص (كواشف الألوان + مصنف المسارات + مخططات الفصل) -->
+      <div id="explainLabPane" class="sub-pane">
+        <div class="panel-bar">
+          <div class="panel-title-row">
+            <h2 class="panel-heading">مختبر الفايتو المتخصص (PPC 303 Lab)</h2>
+            <span class="count-pill">أدوات صيدلانية تفاعلية</span>
+          </div>
+          <div class="lab-tabs">
+            <button class="ltab-btn active" data-ltab="colors" type="button" onclick="switchLabTab('colors')">كواشف الألوان (24)</button>
+            <button class="ltab-btn" data-ltab="pathways" type="button" onclick="switchLabTab('pathways')">مصنّف المسارات</button>
+            <button class="ltab-btn" data-ltab="flowcharts" type="button" onclick="switchLabTab('flowcharts')">مخططات الفصل (5)</button>
+          </div>
+        </div>
+
+        <!-- مختبر الكواشف والألوان -->
+        <div id="lab-colors" class="lab-panel active">
+          <div class="panel-bar">
+            <p class="panel-desc">دليل بصري بألوان الاختبارات الحقيقية لتفريق الكواشف المتشابهة مثل <span class="en">Van Urk</span> (بين <span class="en">Nicotine</span> و <span class="en">Ergot</span>)، و <span class="en">Vanillin/HCl</span> (بين <span class="en">Vinblastine</span> و <span class="en">Vincristine</span> و <span class="en">Camphor</span>)، وكاشف <span class="en">FeCl3</span>.</p>
+            <div class="controls-stack">
+              <select id="labColorFilter" class="select-input" onchange="renderLabColorTests()" aria-label="تصفية الكاشف">
+                <option value="all">كل الكواشف والاختبارات (24)</option>
+                <option value="van_urk">كاشف Van Urk (Nicotine vs Ergot vs Vinca)</option>
+                <option value="vanillin">كاشف Vanillin / HCl (Vinca &amp; Camphor)</option>
+                <option value="fecl3">كاشف FeCl3 (Capsaicin, Meconic, Arecoline, Codeine)</option>
+                <option value="marquis">كواشف Marquis وFroehde وH2SO4 وResorcinol</option>
+                <option value="other">اختبارات مميزة (Murexide, Guignard, AgNO3, Nitroprusside)</option>
+                <option value="vo_assay">تقدير وفصل الزيوت الطيارة (CaCl2, H3PO4, Ascaridole -3°C)</option>
+              </select>
+              <input
+                type="search"
+                id="labColorSearch"
+                class="text-input"
+                placeholder="ابحث بالكاشف أو اللون أو اسم المركب..."
+                oninput="renderLabColorTests()"
+              />
+            </div>
+          </div>
+          <div id="labColorGrid" class="color-lab-grid"></div>
+        </div>
+
+        <!-- مصنف المسارات الحيوية التفاعلي -->
+        <div id="lab-pathways" class="lab-panel">
+          <div class="panel-bar">
+            <div class="panel-title-row">
+              <h3 class="panel-heading">تحدي تصنيف المسار الحيوي (Biosynthetic Pathway Trainer)</h3>
+              <span id="pathwayScorePill" class="count-pill">النتيجة: 0 / 0</span>
+            </div>
+            <p class="panel-desc">تدرّب بسرعة على أهم سؤال مضمون في الفاينال: هل المركب من مسار Mevalonic أم Shikimic؟ وما الحمض الأميني السلف للقلويدات؟</p>
+            <div class="btn-row">
+              <button id="pwModeVoBtn" class="btn-primary" type="button" onclick="setPathwayMode('vo')">
+                الزيوت الطيارة (Mevalonic vs Shikimic)
+              </button>
+              <button id="pwModeAlkBtn" class="btn-outline" type="button" onclick="setPathwayMode('alk')">
+                أصل القلويدات (Phe / Trp / His / Pseudo)
+              </button>
+            </div>
+          </div>
+          <div id="pathwayTrainerCard"></div>
+        </div>
+
+        <!-- مخططات الفصل المعملية الـ 5 -->
+        <div id="lab-flowcharts" class="lab-panel">
+          <div id="labFlowchartsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. قسم أسئلة الفاينل والميدتيرم السابق ==================== -->
+    <section id="sec-final" class="section-view">
+      <div class="panel-bar">
+        <div class="panel-title-row">
+          <h2 class="panel-heading">أسئلة الفاينل والميدتيرم السابق والـ Structures</h2>
+          <span id="finalTotalBadge" class="count-pill">71 سؤال</span>
+        </div>
+        <p class="panel-desc">تضم أسئلة Midterm 2 (Model 4) الفعلية، أسئلة السلايدات الرسمية (د. هالة ود. هند)، وأسئلة التعرف على الـ Structures بالصور وتوقعات الفاينال.</p>
+        <div class="controls-stack">
+          <select id="finalUnitSelect" class="select-input" onchange="renderFinalQuestions()" aria-label="تصفية حسب الوحدة">
+            <option value="all">كل الوحدات</option>
+          </select>
+          <select id="finalTypeSelect" class="select-input" onchange="renderFinalQuestions()" aria-label="تصفية حسب نوع السؤال">
+            <option value="all">كل أنواع الأسئلة (MCQ + Structure + T/F + Complete)</option>
+            <option value="structure">أسئلة التعرف على الـ Structure بالصور</option>
+            <option value="mcq">اختيار من متعدد (MCQ)</option>
+            <option value="tf">صح وغلط مع التصحيح (T/F)</option>
+            <option value="complete">أكمل (Complete)</option>
+          </select>
+          <input
+            type="search"
+            id="finalSearchInput"
+            class="text-input"
+            placeholder="ابحث داخل أسئلة الفاينل..."
+            oninput="renderFinalQuestions()"
+          />
+        </div>
+        <div class="btn-row">
+          <button id="finalModeBtn" class="btn-primary" type="button" onclick="toggleFinalStudyMode()">
+            التبديل إلى وضع التدريب التفاعلي
+          </button>
+          <button class="btn-outline" type="button" onclick="resetFinalAnswers()">
+            تصفير الإجابات
+          </button>
+        </div>
+        <div id="finalStatsLine" class="stats-line"></div>
+      </div>
+      <div id="finalQuestionsContainer"></div>
+    </section>
+
+    <!-- ==================== 3. قسم التدريب ومحاكي الامتحان بتايمر ==================== -->
+    <section id="sec-practice" class="section-view">
+      <div class="sub-switch-bar">
+        <button class="sub-switch-btn active" id="practiceTabBank" type="button" onclick="switchPracticeView('bank')">
+          بنك التدريب (113 سؤال)
+        </button>
+        <button class="sub-switch-btn" id="practiceTabSim" type="button" onclick="switchPracticeView('simulator')">
+          محاكي امتحان بتايمر
+        </button>
+      </div>
+
+      <!-- بنك التدريب العادي -->
+      <div id="practiceBankPane" class="sub-pane active">
+        <div class="panel-bar">
+          <div class="controls-stack">
+            <select id="normalUnitSelect" class="select-input" onchange="renderNormalQuestions()" aria-label="تصفية بنك التدريب">
+              <option value="all">كل الوحدات</option>
+            </select>
+            <input
+              type="search"
+              id="normalSearchInput"
+              class="text-input"
+              placeholder="ابحث في بنك التدريب..."
+              oninput="renderNormalQuestions()"
+            />
+          </div>
+          <div class="btn-row">
+            <button id="normalModeBtn" class="btn-primary" type="button" onclick="toggleNormalStudyMode()">
+              إظهار كل الإجابات (وضع المذاكرة)
+            </button>
+            <button class="btn-outline" type="button" onclick="resetNormalAnswers()">
+              تصفير الإجابات
+            </button>
+          </div>
+          <div id="normalStatsLine" class="stats-line"></div>
+        </div>
+        <div id="normalQuestionsContainer"></div>
+      </div>
+
+      <!-- محاكي الامتحان بالتايمر -->
+      <div id="practiceSimPane" class="sub-pane">
+        <div id="simSetupView">
+          <div class="panel-bar">
+            <h2 class="panel-heading">محاكي الامتحان بالوقت - اختبر نفسك قبل اللجنة</h2>
+            <p class="panel-desc">اختر نظام الاختبار المناسب لك؛ يتم سحب الأسئلة عشوائياً وتصحيحها تلقائياً مع عرض النسبة المئوية ومراجعة كل أخطائك بالتفسير.</p>
+            <div class="sim-modes-grid">
+              <div class="sim-mode-card">
+                <div class="sim-mode-title">اختبار سريع</div>
+                <div class="sim-mode-meta">20 سؤال متنوع | 15 دقيقة</div>
+                <p class="sim-mode-desc">مراجعة سريعة تشمل الزيوت الطيارة والقلويدات والكربوهيدرات والجليكوسيدات.</p>
+                <button class="btn-primary" type="button" onclick="startExamSimulator('quick')">ابدأ الاختبار السريع</button>
+              </div>
+              <div class="sim-mode-card">
+                <div class="sim-mode-title">فاينال تجريبي</div>
+                <div class="sim-mode-meta">45 سؤال شامل | 35 دقيقة</div>
+                <p class="sim-mode-desc">محاكاة كاملة لمستوى الفاينال (MCQ + T/F + صور Structures).</p>
+                <button class="btn-primary" type="button" onclick="startExamSimulator('final45')">ابدأ الفاينال التجريبي</button>
+              </div>
+              <div class="sim-mode-card">
+                <div class="sim-mode-title">تحدي الـ 45 Structure كامل</div>
+                <div class="sim-mode-meta">45 صورة مركب | 30 دقيقة</div>
+                <p class="sim-mode-desc">اختبار مخصص للتعرف على جميع الـ 45 Structure المطلوبين من الرسمة الكيميائية مباشرة.</p>
+                <button class="btn-primary" type="button" onclick="startExamSimulator('structures45')">ابدأ تحدي الـ 45 Structure</button>
+              </div>
+              <div class="sim-mode-card">
+                <div class="sim-mode-title">الامتحان الشامل</div>
+                <div class="sim-mode-meta">كل الأسئلة الموضوعية | 60 دقيقة</div>
+                <p class="sim-mode-desc">تصفية كاملة للمنهج بالكامل للتأكد من عدم سقوط أي تفصيلة.</p>
+                <button class="btn-outline" type="button" onclick="startExamSimulator('full')">ابدأ الامتحان الشامل</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="simActiveView" style="display: none;">
+          <div class="sim-hud">
+            <div class="sim-hud-info">
+              <div class="sim-hud-title" id="simTitleText">لجنة الاختبار</div>
+              <div class="sim-hud-progress" id="simProgressText">تم حل 0 من 0</div>
+            </div>
+            <div class="sim-timer" id="simTimerDisplay">15:00</div>
+            <div class="sim-hud-btns">
+              <button id="simSubmitBtn" class="btn-primary btn-sm" type="button" onclick="finishExamSimulator()">تسليم الورقة</button>
+              <button class="btn-outline btn-sm" type="button" onclick="exitExamSimulator()">إنهاء</button>
+            </div>
+          </div>
+
+          <div id="simResultBox" style="display: none;"></div>
+          <div id="simQuestionsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. قسم البصمجة ==================== -->
+    <section id="sec-basmaga" class="section-view">
+      <div class="panel-bar">
+        <div class="basmaga-tabs">
+          <button class="btab-btn active" data-btab="triggers" type="button" onclick="switchBasmagaTab('triggers')">الشفرات السريعة</button>
+          <button class="btab-btn" data-btab="comparisons" type="button" onclick="switchBasmagaTab('comparisons')">المقارنات (10)</button>
+          <button class="btab-btn" data-btab="numbers" type="button" onclick="switchBasmagaTab('numbers')">الأرقام والعائلات</button>
+          <button class="btab-btn" data-btab="traps" type="button" onclick="switchBasmagaTab('traps')">فخاخ صح وغلط</button>
+        </div>
+      </div>
+
+      <div id="basmaga-triggers" class="basmaga-panel active">
+        <div class="panel-bar">
+          <div class="controls-stack">
+            <select id="basmagaGroupSelect" class="select-input" onchange="renderBasmagaTriggers()" aria-label="تصفية الشفرات">
+              <option value="all">كل الشفرات السريعة</option>
+              <option value="tests">الاختبارات الكيميائية والألوان (Color Tests &amp; Assays)</option>
+              <option value="vo">الزيوت الطيارة (Volatile Oils)</option>
+              <option value="biosyn">المسارات الحيوية (Shikimic vs Mevalonic)</option>
+              <option value="alk">القلويدات (Alkaloids)</option>
+              <option value="carb_glyc">الكربوهيدرات والجليكوسيدات (Carbs &amp; Glycosides)</option>
+            </select>
+            <input
+              type="search"
+              id="basmagaSearchInput"
+              class="text-input"
+              placeholder="ابحث بكلمة مفتاحية (مثلاً: Van Urk, CaCl2, Marquis, Shikimic, Red)..."
+              oninput="renderBasmagaTriggers()"
+            />
+          </div>
+        </div>
+        <div id="basmagaTriggersList"></div>
+      </div>
+
+      <div id="basmaga-comparisons" class="basmaga-panel">
+        <div id="basmagaComparisonsList"></div>
+      </div>
+
+      <div id="basmaga-numbers" class="basmaga-panel">
+        <div id="basmagaNumbersList" class="numbers-grid"></div>
+      </div>
+
+      <div id="basmaga-traps" class="basmaga-panel">
+        <div id="basmagaTrapsList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>إعداد: <strong id="footerDevName">البشمهندس أشروووف</strong></div>
+    <div class="footer-note">Phytochemistry (PPC 303) - كلية الصيدلة - جامعة العلمين الدولية - أسألكم دعوة حلوة من القلب</div>
+  </footer>
+
+  <!-- نافذة تكبير صور الـ Structures -->
+  <div id="structLightbox" class="lightbox-backdrop" aria-hidden="true" onclick="closeStructureLightbox(event)">
+    <div class="lightbox-dialog" onclick="event.stopPropagation()">
+      <div class="lightbox-head">
+        <span id="lightboxCaption" class="lightbox-caption">Chemical Structure</span>
+        <button class="lightbox-close" type="button" onclick="closeStructureLightbox()" aria-label="إغلاق">إغلاق</button>
+      </div>
+      <div class="lightbox-img-stage">
+        <img id="lightboxImg" src="" alt="Chemical structure zoom" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= أفاتار البشمهندس أشرف المتحرك (36 Sprite - متخصص Phytochemistry) ================= -->
+  <div class="ashraf-avatar-stage" id="ashrafAvatar">
+    <div aria-live="polite" class="av-bubble" id="avBubble" role="status">أهلاً يا دكتور! أنا أشرف رفيق مذاكرة الفايتو</div>
+    <div class="av-controls" id="avControls">
+      <button aria-label="أوامر وحركات أشرف" class="av-ctrl-btn" id="avDockBtn" title="حركات ومعلومات أشرف" type="button">+</button>
+      <button aria-label="تصغير أشرف" class="av-ctrl-btn" id="avCloseBtn" title="تصغير" type="button">&times;</button>
+    </div>
+    <div aria-label="لوحة تحكم حركات أشرف" class="av-dock" id="avDock">
+      <button data-act="tip" type="button">معلومة فاينال</button>
+      <button class="active-toggle" data-act="automix" type="button">ميكس تلقائي</button>
+      <button data-act="surprise" type="button">مفاجأة</button>
+      <button data-act="walk" type="button">امشي</button>
+      <button data-act="sit_card" type="button">اقعد ع الكارت</button>
+      <button data-act="genius" type="button">مذاكرة معمل</button>
+      <button data-act="coffee" type="button">كافيين</button>
+      <button data-act="thinking" type="button">تفكير</button>
+      <button data-act="rocket" type="button">تقطير سريع</button>
+      <button data-act="ninja" type="button">وضع النينجا</button>
+      <button data-act="trophy" type="button">كأس التقفيل</button>
+      <button data-act="king" type="button">ملك الفايتو</button>
+      <button data-act="super" type="button">سوبر أشرف</button>
+      <button data-act="edge_peek" type="button">طلّة</button>
+      <button data-act="breakdance" type="button">بريك دانس</button>
+      <button data-act="backflip" type="button">شقلبة</button>
+      <button data-act="dance" type="button">ارقص</button>
+      <button data-act="skate" type="button">سكيت</button>
+      <button data-act="selfie" type="button">سيلفي</button>
+      <button data-act="pizza" type="button">استراحة</button>
+      <button data-act="guitar" type="button">جيتار</button>
+      <button data-act="soccer" type="button">كورة</button>
+      <button data-act="laptop" type="button">قارورة</button>
+      <button data-act="teleport" type="button">انتقال</button>
+    </div>
+    <div aria-hidden="true" class="av-portal" id="avPortal"></div>
+    <div aria-hidden="true" class="av-aura" id="avAura"></div>
+    <div aria-hidden="true" class="av-flash" id="avFlash"></div>
+    <div aria-hidden="true" class="av-idea" id="avIdea">?</div>
+    <div aria-hidden="true" class="av-orbit" id="avOrbit"><span>C5H8</span><span>OH</span><span>NH2</span><span>pKa</span><span>H2O</span></div>
+    <div aria-hidden="true" class="av-zzz" id="avZzz"><span>Z</span><span>Z</span><span>Z</span></div>
+    <div aria-hidden="true" class="av-holo" id="avHolo"><code id="avHoloCode"></code></div>
+    <div aria-hidden="true" class="av-laptop-fly" id="avLaptopFly">FLASK</div>
+    <div aria-label="العب مع أشرف: اسحبه أو دوس عليه" class="av-hit" id="avHit" role="button" tabindex="0">
+      <div aria-hidden="true" class="av-shadow" id="avShadow"></div>
+      <div class="av-body" id="avBody"></div>
+    </div>
+    <div aria-hidden="true" class="av-particles" id="avParticles"></div>
+  </div>
+  <button aria-label="إظهار أشرف" class="av-mini" hidden="hidden" id="avMiniBtn" type="button">إظهار أشرف</button>
+
+  <!-- شريط التنقل السفلي الثابت للموبايل (4 أقسام واضحة وبسيطة بدون أي قص) -->
+  <nav class="mobile-nav" aria-label="التنقل على الموبايل">
+    <button class="mnav-btn active" data-sec="explain" type="button" onclick="switchSection('explain')">الشرح والمختبر</button>
+    <button class="mnav-btn" data-sec="final" type="button" onclick="switchSection('final')">أسئلة الفاينل</button>
+    <button class="mnav-btn" data-sec="practice" type="button" onclick="switchSection('practice')">تدريب وامتحان</button>
+    <button class="mnav-btn" data-sec="basmaga" type="button" onclick="switchSection('basmaga')">البصمجة</button>
+  </nav>
+
+  <script src="data.js?v=2"></script>
+  <script src="questions.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+  <script src="avatar.js?v=2"></script>
+</body>
+</html>
